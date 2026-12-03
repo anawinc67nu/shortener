@@ -26,12 +26,10 @@ class LinkService:
     def short_url(self, code: str) -> str:
         return f"{self.base_url}/{code}"
 
-    
     def create(self, url: str) -> Link:
         """ตรวจ URL แล้วสร้างลิงก์ใหม่"""
         if not url.startswith(("http://", "https://")):
             raise InvalidUrlError("URL ต้องขึ้นต้นด้วย http:// หรือ https://")
-
         link = Link(
             code=self._new_code(),
             url=url,
