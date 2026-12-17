@@ -1,0 +1,17 @@
+cd ~/shortener
+cat > .dockerignore <<'EOF'
+.venv/
+__pycache__/
+*.pyc
+*.db
+.env
+.git/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+tests/
+Dockerfile
+compose.yaml
+EOF
+cat .dockerignore
