@@ -27,14 +27,23 @@ pipeline {
                     env.IMAGE_TAG = "${env.BUILD_NUMBER}-${env.GIT_SHORT}"
                 }
                 echo "จะ build image ${IMAGE_NAME}:${IMAGE_TAG}"
-}
+            }
         }
 
         stage('Lint') {
-            // TODO 4: รัน stage นี้ใน container python:3.12-slim (agent docker + reuseNode true)
+            agent {
+                docker {
+                    image 'python:3.12-slim'
+                    reuseNode true
+                }
+            }
             steps {
-                // TODO 5: สร้าง venv ชื่อ .venv ติดตั้ง requirements-dev.txt แล้วรัน ruff check และ ruff format --check
-                echo 'TODO: lint ด้วย ruff'
+                sh '''
+                    python -m venv .venv
+                    .venv/bin/pip install -q --no-cache-dir --disable-pip-version-check -r requirements-dev.txt
+                    .venv/bin/ruff check .
+                    .venv/bin/ruff format --check .
+                '''
             }
         }
 
